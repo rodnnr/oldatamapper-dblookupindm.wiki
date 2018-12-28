@@ -106,3 +106,5 @@ resultSet.close();
 sqlConnection.close();
 ```
 ![close connection](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/10.png)
+
+[Back to top](Microsoft-SQL-Database-Lookup#Prerequisites-for-Microsoft-SQL)
