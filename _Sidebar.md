@@ -1,2 +1,2 @@
-[Introduction](Introduction)
-[Microsoft SQL Lookup](Introduction)
+* [Introduction](Introduction)
+* [Microsoft SQL Lookup](Introduction)
