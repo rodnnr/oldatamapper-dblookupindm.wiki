@@ -7,14 +7,17 @@ To ensure a successful connection to Microsoft SQL Server, the below configurati
 2.	The JDBC driver only works with the TCP/IP protocol which is disabled by default on SQL Express. You need to enable the TCP/IP Protocol from the SQL Server Configuration Manager that ships with SQL Express and re-start the SQL Server service. Look under SQL Server Network Configuration ->Protocols for SQLEXPRESS-> TCP/IP->Enable.
 3.	Set the TCP Port by right-clicking on “TCP/IP”, then click on “Properties” and clicking on the “IP Addresses” tab. The Default port is 1433.
 ![TCP Port](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/1.png)
+
 4.	Restart the SQL Server Service to apply the changes.
 5.	Add TCIP Port 1433 and UDP Port 1434 in your firewall Inbound Rules
 ![Add TCP 1433 and UDP 1434 to firewall inbound rules](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/2.png)
 6.	Allow remote connection to the SQL Server. Log into your Microsoft SQL Server instance from SQL Server Management Studio. Right click the server and click on Properties.
-[https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/3.png](SQL Server Properties)  
+
+    ![SQL Server properties](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/3.png)
 
 Navigate to Connections and ensure that Allow remote connections to this server is checked. 
-![Allow remote connections](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/4.png)
+       ![Allow remote connections](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/4.png)
+
 ## Processing SQL Statements with JDBC
 
 In this example, we are supplied with a CSV data file, which contains information about customers’ orders’ details such as the OrderID, CustomerID and Shipping Address and dates details; but what is missing from the CSV data file is the actual customer’s name (CompanyName) and a contact name (ContactName). This information available in the Customers Table of the Northwind database, which resides on a Microsoft SQL Server.
