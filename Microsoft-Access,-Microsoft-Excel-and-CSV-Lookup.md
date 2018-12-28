@@ -1,8 +1,8 @@
 ## Prerequisites
 
 Since OL Connect is a 64-bit application, we will need the following two prerequisites
-•	Microsoft Access Database Engine 2010 for 64-bit Windows
-•	64-bit DSN
+*	Microsoft Access Database Engine 2010 for 64-bit Windows
+*	64-bit DSN
 
 ### Microsoft Access Database Engine 2010 for 64-bit Windows
 
@@ -10,8 +10,10 @@ Download and install Microsoft Access Database Engine 2010 for 64-bit Windows fr
 http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=13255
 
 Note that launching the installation of a Microsoft Access Database Engine in the usual way, on a machine with an Office installation architecture different from the current one (e.g. 32-bit on 64-bit), may cause the installation to fail. 
+![Failed Install of Access Database engine](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/12.png)
 
 To have it run properly, you need to launch it from a command line with the “/passive” argument specified:
+![install with passive mode](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/13.png)
 
 ### Create 64-bit Data Source Names (DSN)
 To create a 64-bit System DSN:
@@ -24,7 +26,7 @@ To create a 64-bit System DSN:
 	* For Excel files, select Microsoft Excel Driver (*.xls, *.xlsx, *.xlsm, *.xlsb)
 *	Click Finish to select your Access, CSV or Excel file
 *	Give your DSN a name. We will call it “SalesRep” for this example
- 
+ ![DSNs](https://github.com/rodnnr/oldatamapper-dblookupindm/blob/master/assets/14.png)
 
 ## Building JDBC-ODBC Connection URL
 The JDBC-ODBC Bridge allows Java applications to use the JDBC API with many existing ODBC drivers.
