@@ -1,6 +1,5 @@
 Welcome to the oldatamapper-dblookupindm wiki!
 
-* [Home](Home)
 * [Introduction](Introduction)
 * [Microsoft SQL Lookup](Microsoft-SQL-Database-Lookup)
   * [[ Prerequisites for Microsoft SQL | Microsoft-SQL-Database-Lookup#Prerequisites-for-Microsoft-SQL ]]
