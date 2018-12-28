@@ -43,3 +43,57 @@ if(custID){
 
  The documentation on how to build the Connection URL is available on the [MSDN website](https://docs.microsoft.com/en-us/sql/connect/jdbc/building-the-connection-url)
 
+# Application in Connect Data Mapper
+
+In this example, we have a CSV data file of customers’ orders, which does not include the actual customers name and contact details. Instead, this information resides on a remote Microsoft SQL Database table. This example will demonstrate how the companyName and contactName fields can be retrieved from the [dbo].[Customers] table of the [Northwind] database.
+
+The first step is to load the CSV in the Data Mapper, then Add Extract Step to perform a standard. 
+
+Now that the order details have been extracted, we can use the customerID field common between the CSV data file and the [dbo].[Customers] table in a SQL SELECT statement to then retrieve the corresponding customer’s details such as companyName and contactName.
+
+For instance, in Microsoft SQL Management Studio, we would normally run the below SELECT statement to retrieve the _CompanyName_ and _ContactName_ of the order where the _CustomerID_ is _‘HANAR’_:
+```sql
+SELECT CustomerID, CompanyName, ContactName FROM [Northwind].[dbo].[Customers]
+WHERE	CustomerID = 'HANAR'
+```
+
+We can execute the same command in the Data Mapper with the following steps:
+After the above Extract step, Add Action step to open a connection to the SQL database, then query relevant table and save the result of the query in the resultSet with the following script:
+
+```javascript
+let connectionURL = "jdbc:sqlserver://;serverName=localhost\\OLSupport;integratedSecurity=true;databaseName=Northwind";
+//let connectionURL = //"jdbc:sqlserver://;serverName=localhost\\OLSupport;integratedSecurity=false;databaseName=Northwind";
+
+var custID = data.extract('CustomerID',0).trim();
+
+if(custID){
+  let sqlConnection = db.connect(connectionURL, "", ""); //integratedSecurity=true
+  //let sqlConnection = db.connect(connectionURL, "sqlUser", "sqlPassword"); //integratedSecurity=false
+
+  let sqlQuery = "SELECT [CompanyName],[ContactName] FROM [dbo].[Customers] where CustomerID=" + "'" + custID + "'";
+
+  resultSet = sqlConnection.createStatement().executeQuery(sqlQuery);
+  resultSet.next();
+}
+```
+Once we have a _resultSet_, we can now extract the relevant _CompanyName_ and _ContactName_ from it. It can be necessary to make sure the resultSet is not empty. After **resultSet.next()**, check the current row with **getRow()**. If it returns 0, then no data was included in the resultSet. If _getRow()>=1_, then you have at least one row.
+
+To do this, simply add an _Extract_ Step. A new field named Field is automatically added in the Data Model. To rename the field, click on the Order and Rename icon in the Field Definition window under the Extract Step properties.
+
+Make sure the Field Definition Mode is set to JavaScript and insert the following JavaScript Ternary expression to extract the _CompanyName_:
+```javascript
+let companyName;
+companyName = resultSet.getRow() ? resultSet.getString("companyName") : "";
+```
+To extract the _ContactName,_ right-click on the above _Extract_ step, select _“Add a Step”_ and then select _“Add Extract Field”_. Rename the field, set its _Definition Mode_ to JavaScript and insert the following expression:
+```javascript
+let contactName;
+contactName = resultSet.getRow() ? resultSet.getString("ContactName") : "";
+```
+Note: In case where the _ResultSet_ is empty, instead of returning the empty string, you may choose to output a default value or run another expression.
+
+Finally close the ResultSet and the SQL connection as well:
+```javascript
+resultSet.close();
+sqlConnection.close();
+```
