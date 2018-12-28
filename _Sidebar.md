@@ -12,6 +12,8 @@
   * [[ Querying a Microsoft Access Database | Microsoft-Access,-Microsoft-Excel-and-CSV-Lookup#Querying-a-Microsoft-Access-Database ]]
   * [[ Querying a Microsoft Excel Database | Microsoft-Access,-Microsoft-Excel-and-CSV-Lookup#Querying-a-Microsoft-Excel-Database ]]
   * [[ Querying a CSV file | Microsoft-Access,-Microsoft-Excel-and-CSV-Lookup#Querying-a-CSV-file ]]
+  * [[ Retrieving data from a Result Set | Microsoft-Access,-Microsoft-Excel-and-CSV-Lookup#Retrieving-data-from-a-Result-Set ]]
+  * [[ Closing JDBC Connections | Microsoft-Access,-Microsoft-Excel-and-CSV-Lookup#Closing-JDBC-Connections ]]
 
  
 
