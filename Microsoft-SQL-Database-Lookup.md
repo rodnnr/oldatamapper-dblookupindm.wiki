@@ -1,5 +1,3 @@
-# Microsoft SQL Database Lookup
-
 ## Prerequisites for Microsoft SQL
 The first part of this guide aims to provide the steps that are required to retrieve data from a remote Microsoft SQL Server using the “Action” step in the Data Mapper
 Prerequisites for Microsoft SQL
