@@ -1,4 +1,4 @@
-Welcome to the oldatamapper-dblookupindm wiki!
+This wiki describes how to perform a database lookup within the Connect Data Mapper
 
 * [Introduction](Introduction)
 * [Microsoft SQL Lookup](Microsoft-SQL-Database-Lookup)
