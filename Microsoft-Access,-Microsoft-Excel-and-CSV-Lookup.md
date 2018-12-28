@@ -1,10 +1,10 @@
-# Prerequisites
+## Prerequisites
 
 Since OL Connect is a 64-bit application, we will need the following two prerequisites
 •	Microsoft Access Database Engine 2010 for 64-bit Windows
 •	64-bit DSN
 
-# Microsoft Access Database Engine 2010 for 64-bit Windows
+## Microsoft Access Database Engine 2010 for 64-bit Windows
 
 Download and install Microsoft Access Database Engine 2010 for 64-bit Windows from the following link:
 http://www.microsoft.com/en-us/download/details.aspx?displaylang=en&id=13255
@@ -13,7 +13,7 @@ Note that launching the installation of a Microsoft Access Database Engine in th
 
 To have it run properly, you need to launch it from a command line with the “/passive” argument specified:
 
-# Create 64-bit Data Source Names (DSN)
+## Create 64-bit Data Source Names (DSN)
 To create a 64-bit System DSN:
 
 •	Open the Windows Control Panel and navigate to Administrative Tools > ODBC Data Source(64-bit)
@@ -26,33 +26,33 @@ To create a 64-bit System DSN:
 •	Give your DSN a name. We will call it “SalesRep” for this example
  
 
-# Building JDBC-ODBC Connection URL
+## Building JDBC-ODBC Connection URL
 The JDBC-ODBC Bridge allows Java applications to use the JDBC API with many existing ODBC drivers.
 The general form of the connection URL for Access, Excel and CSV files is:
  
 where:  DSN_Name is the ODB Data Source Name;
 Hence, to connect to either of the above database, we can use the following code:
  
-# Querying a Microsoft Access Database
+## Querying a Microsoft Access Database
 Once we have a JDBC connection object, we can then use it to create statements and execute queries, which will return a result set. For a Microsoft Access database, the code is as follow
 
  
 
-# Querying a Microsoft Excel Database
+## Querying a Microsoft Excel Database
 Querying a Microsoft Excel database is similar with the procedure for Access, the only difference here is that is that Microsoft Excel Sheet name you are querying from must be followed by the $ sign and enclosed in square brackets:
 
  
 
-# Querying a CSV file
+## Querying a CSV file
 The code for querying a CSV file is similar with the only difference that the table name to query from is the actual CSV file name and must be enclosed in double quotes:
 
  
 
-# Retrieving data from a Result Set
+## Retrieving data from a Result Set
 The above query return a result set object. We can then use the methods of the ResultSet object, such as getString(), to retrieve the desired data.
  
 
-# Closing JDBC Connections
+## Closing JDBC Connections
 It is good practice to explicitly close all connections to the database to end each database session rather than leaving the task to the Java’s garbage collection.
 To close the above opened connection, you should call close() method as follows:
 Reference JDBC Basics
